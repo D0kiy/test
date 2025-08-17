@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест для тебе ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+      font-size: 18px;
+    }
+    .hidden { display: none; }
+    button {
+      width: 80%;
+      max-width: 300px;
+      padding: 15px;
+      margin: 10px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      background: hotpink;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      background: deeppink;
+      transform: scale(1.05);
+    }
+    h1, h2, p {
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .hearts {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Початкове привітання -->
+  <h1>Прівєт, Іна! 💖</h1>
+  <p id="intro"> Цю сторінку я зробив для тебе!   
+
+    Я підготовив для тебе маленький розважальний тест 😉</p>
+  <button onclick="startTest()">Почати</button>
+
+  <!-- Питання -->
+  <div id="quiz" class="hidden">
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+  </div>
+
+  <!-- Результат -->
+  <div id="result" class="hidden">
+    <h2>✨ Результат: 100% ти мені подобаєшся 🥰 ✨</h2>
+    <button onclick="showHearts()">Далі!</button>
+    <p id="finalMessage" class="hidden">Надіюсь я зміг підняти тобі настрій! 💕</p>
+  </div>
+
+  <script>
+    // Список питань і відповідей
+    const questions = [
+      {
+        q: "Кого ти любиш найбільше?",
+        a: ["Мене ❤️", "Мене ще сильніше 😏", "Тільки мене 😎"]
+      },
+      {
+        q: "Що тобі подобається більше?",
+        a: ["Обіймашки 🤗", "Поцілунки 😘", "Прогулянка зі мною 😍"]
+      },
+      {
+        q: "Якби ти захотіла зняти зімною TikTok, то що б ми знімали?",
+        a: ["Танцювальний 🌟", "Щось смішне 😂", "Романтичний 💕"]
+      },
+      {
+        q: "Який ідеальний вечір зi мною?",
+        a: ["Разом дивимось кіно 🎬", "Їмо смаколики 🍕🍫", "Просто балакаємо годинами 💌"]
+      },
+      {
+        q: "Який подарунок ти б хотіла від мене?",
+        a: ["Сюрприз 🎁", "Обійми 💞", "Мене назавжди 😍"]
+      },
+      {
+        q: "І останнє питання: ти готова отримати головний результат?",
+        a: ["Так! 🔥", "Звичайно 😍", "Я чекала цього 🥰"]
+      }
+    ];
+
+    let current = 0;
+
+    function startTest() {
+      document.getElementById("intro").style.display = "none";
+      document.querySelector("button").style.display = "none";
+      document.getElementById("quiz").classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+        return;
+      }
+      let q = questions[current];
+      document.getElementById("question").innerText = q.q;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      q.a.forEach(answer => {
+        let btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => { current++; showQuestion(); };
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function showHearts() {
+      // Показуємо дощ сердечок
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.innerText = ["💖","💘","💝","💕"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random()*30) + "px";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 250);
+
+      // Показуємо фінальне повідомлення
+      document.getElementById("finalMessage").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
